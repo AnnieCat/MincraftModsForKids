@@ -1,45 +1,32 @@
 package com.anniecat.dyeableanimals;
 
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
 
-import java.util.function.Supplier;
+/**
+ * Server -> client: this entity now has this dye colour (-1 means undyed).
+ *
+ * <p>Modern Minecraft networking is built on payload records with a stream codec,
+ * replacing the hand-written encode and decode methods this mod used on 1.20.1.
+ */
+public record SyncDyeColorPacket(int entityId, int colorId) implements CustomPacketPayload {
 
-/** Server -> client: this entity now has this dye colour (-1 means undyed). */
-public class SyncDyeColorPacket {
-    private final int entityId;
-    private final int colorId;
+    public static final Type<SyncDyeColorPacket> TYPE =
+            new Type<>(Identifier.fromNamespaceAndPath(DyeableAnimals.MODID, "sync_dye_color"));
 
-    public SyncDyeColorPacket(int entityId, int colorId) {
-        this.entityId = entityId;
-        this.colorId = colorId;
-    }
+    // colorId uses a plain int rather than a varint because it can be -1, which varints
+    // encode badly.
+    public static final StreamCodec<ByteBuf, SyncDyeColorPacket> STREAM_CODEC =
+            StreamCodec.composite(
+                    ByteBufCodecs.VAR_INT, SyncDyeColorPacket::entityId,
+                    ByteBufCodecs.INT, SyncDyeColorPacket::colorId,
+                    SyncDyeColorPacket::new);
 
-    public int entityId() {
-        return entityId;
-    }
-
-    public int colorId() {
-        return colorId;
-    }
-
-    public static void encode(SyncDyeColorPacket packet, FriendlyByteBuf buf) {
-        buf.writeVarInt(packet.entityId);
-        buf.writeVarInt(packet.colorId + 1);
-    }
-
-    public static SyncDyeColorPacket decode(FriendlyByteBuf buf) {
-        int entityId = buf.readVarInt();
-        int colorId = buf.readVarInt() - 1;
-        return new SyncDyeColorPacket(entityId, colorId);
-    }
-
-    public static void handle(SyncDyeColorPacket packet, Supplier<NetworkEvent.Context> ctx) {
-        NetworkEvent.Context context = ctx.get();
-        context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(
-                Dist.CLIENT, () -> () -> ClientPacketHandler.handleSyncDyeColor(packet)));
-        context.setPacketHandled(true);
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
     }
 }

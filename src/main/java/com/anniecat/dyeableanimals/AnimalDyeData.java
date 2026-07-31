@@ -35,7 +35,7 @@ public final class AnimalDyeData {
         if (!tag.contains(KEY)) {
             return null;
         }
-        int id = tag.getInt(KEY);
+        int id = tag.getIntOr(KEY, -1);
         if (id < 0 || id >= DyeColor.values().length) {
             return null;
         }

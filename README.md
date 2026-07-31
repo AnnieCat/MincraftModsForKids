@@ -1,6 +1,6 @@
 # Cute Dyeable Mobs
 
-A Minecraft Forge mod that makes every mob adorable and dyeable.
+A Minecraft NeoForge mod that makes every mob adorable and dyeable.
 
 **Cute:** friendly mobs are drawn with an oversized, babylike head. Eyes are painted onto
 the head texture, so bigger heads mean bigger eyes. Hostile mobs and the iron golem are
@@ -10,9 +10,13 @@ left alone on purpose, so they stay imposing instead of looking like toys.
 colour is saved with the mob and is visible to everyone on the server. This includes
 sheep and wolves, overriding vanilla's own dyeing on purpose.
 
-- **Minecraft:** 1.20.1
-- **Forge:** 47.4.10
-- **Java:** 17
+- **Minecraft:** 26.1.2
+- **NeoForge:** 26.1.2.93
+- **Java:** 25
+
+> Minecraft switched to year-based version numbers in 2026, so 26.1 is what used to be
+> called 1.22-ish. There is no 1.21 to 26.1 renaming to worry about: the launcher lists
+> them plainly.
 
 ## Playing it for real
 
@@ -51,8 +55,8 @@ in `build/libs/dyeableanimals-<version>.jar`.
 Full step-by-step instructions, including the server, are in
 **[SERVER-SETUP.md](SERVER-SETUP.md)**. The short version:
 
-1. Install Forge 47.4.10 for Minecraft 1.20.1 in the Minecraft launcher.
-2. [Download the mod](https://github.com/AnnieCat/MinecraftModsForKids/raw/main/download/dyeableanimals-0.3.0.jar)
+1. Install NeoForge 26.1.2.93 for Minecraft 26.1.2.
+2. [Download the mod](https://github.com/AnnieCat/MinecraftModsForKids/raw/neoforge-26.1/download/dyeableanimals-0.4.0.jar)
    and drop it into `%APPDATA%\.minecraft\mods`.
 3. Every player needs the same jar, and so does the server if you run one.
 
@@ -64,6 +68,7 @@ Full step-by-step instructions, including the server, are in
 | `ServerEvents` | Handles the right-click, consumes the dye, plays the sound |
 | `ModNetwork` / `SyncDyeColorPacket` | Sends colours from the server to players |
 | `ClientSetup` / `DyeTintLayer` | Draws the mob in its dye colour |
+| `DyeRenderState` | Carries the dye colour into the render snapshot |
 | `CuteMobs` | Enlarges friendly mobs' heads just before they are drawn |
 
 ## Tuning the cuteness
@@ -76,5 +81,10 @@ setting. Above roughly `1.6` heads start to clip through bodies.
 golem, which is not hostile and so has to be named directly. Dyeing is unaffected: hostile
 mobs and iron golems can still be dyed.
 
-`accesstransformer.cfg` is what lets the mod reach `AgeableListModel.headParts()`, which
-Minecraft normally keeps private. Without it, heads could not be found generically.
+Heads are found by asking a model's root part for a child literally named `head`, which
+nearly every mob model has. The 1.20.1 version of this mod needed an access transformer
+to reach that list; on 26.1 the API is public, so no access transformer is required.
+
+`DyeRenderState` exists because modern Minecraft renders from a snapshot ("render state")
+rather than from the mob itself. The dye colour has to be copied into that snapshot
+before the renderer can see it.

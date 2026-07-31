@@ -1,11 +1,14 @@
 # Download the mod
 
-`dyeableanimals-0.3.0.jar` is the finished mod, ready to install. It is kept here so it
+`dyeableanimals-0.4.0.jar` is the finished mod, ready to install. It is kept here so it
 can be downloaded straight onto the kids' PCs without building anything.
+
+This build is for **Minecraft 26.1.2 with NeoForge 26.1.2.93**. It will not load on the
+old Forge 1.20.1 setup; that version is on the `main` branch.
 
 **Direct download link**, which saves the file immediately:
 
-<https://github.com/AnnieCat/MinecraftModsForKids/raw/main/download/dyeableanimals-0.3.0.jar>
+<https://github.com/AnnieCat/MinecraftModsForKids/raw/neoforge-26.1/download/dyeableanimals-0.4.0.jar>
 
 Going through GitHub's file page instead works too, but you have to press the download
 button (the arrow icon). Clicking the filename alone only shows a preview.
