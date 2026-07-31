@@ -14,6 +14,11 @@ sheep and wolves, overriding vanilla's own dyeing on purpose.
 - **Forge:** 47.4.10
 - **Java:** 17
 
+## Playing it for real
+
+To get the mod onto the kids' PCs and run a server they can both join, see
+**[SERVER-SETUP.md](SERVER-SETUP.md)**.
+
 ## Easiest way: double-click
 
 - **Play Dyeable Animals.bat** — opens a test Minecraft with the mod already loaded.
