@@ -5,6 +5,8 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HeadedModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -58,11 +60,15 @@ public class CuteMobs {
 
         List<SavedScale> saved = new ArrayList<>();
 
-        for (ModelPart part : headPartsOf(event.getRenderer().getModel())) {
-            saved.add(new SavedScale(part, part.xScale, part.yScale, part.zScale));
-            part.xScale *= HEAD_SCALE;
-            part.yScale *= HEAD_SCALE;
-            part.zScale *= HEAD_SCALE;
+        // Mobs that keep their normal head still get a frame, empty though it is, so that
+        // every Pre is matched by a Post and the stack stays balanced.
+        if (shouldBeCute(event.getEntity())) {
+            for (ModelPart part : headPartsOf(event.getRenderer().getModel())) {
+                saved.add(new SavedScale(part, part.xScale, part.yScale, part.zScale));
+                part.xScale *= HEAD_SCALE;
+                part.yScale *= HEAD_SCALE;
+                part.zScale *= HEAD_SCALE;
+            }
         }
 
         STACK.push(new Frame(event.getEntity(), saved));
@@ -79,6 +85,18 @@ public class CuteMobs {
                 return;
             }
         }
+    }
+
+    /**
+     * Hostile mobs and the iron golem keep their normal heads, so they stay imposing
+     * rather than looking like toys.
+     *
+     * <p>Enemy is the marker Minecraft puts on every hostile mob. It catches slimes and
+     * ghasts too, which are hostile without extending Monster. The iron golem is not
+     * hostile at all, so it has to be named directly.
+     */
+    private static boolean shouldBeCute(Entity entity) {
+        return !(entity instanceof Enemy) && !(entity instanceof IronGolem);
     }
 
     /** Puts every outstanding model part back to the size it started at. */

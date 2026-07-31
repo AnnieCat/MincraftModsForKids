@@ -2,9 +2,9 @@
 
 A Minecraft Forge mod that makes every mob adorable and dyeable.
 
-**Cute:** every mob is drawn with an oversized, babylike head. Eyes are painted onto the
-head texture, so bigger heads mean bigger eyes. This applies to hostile mobs too, so
-creepers and zombies get the same treatment.
+**Cute:** friendly mobs are drawn with an oversized, babylike head. Eyes are painted onto
+the head texture, so bigger heads mean bigger eyes. Hostile mobs and the iron golem are
+left alone on purpose, so they stay imposing instead of looking like toys.
 
 **Dyeable:** right-click any mob with one of the 16 dyes and it changes colour. The
 colour is saved with the mob and is visible to everyone on the server. This includes
@@ -61,6 +61,11 @@ in `build/libs/dyeableanimals-<version>.jar`.
 
 `CuteMobs.HEAD_SCALE` controls how big heads get. `1.0` is vanilla, `1.5` is the current
 setting. Above roughly `1.6` heads start to clip through bodies.
+
+`CuteMobs.shouldBeCute` decides who is spared. It skips anything implementing Minecraft's
+`Enemy` marker, which covers every hostile mob including slimes and ghasts, plus the iron
+golem, which is not hostile and so has to be named directly. Dyeing is unaffected: hostile
+mobs and iron golems can still be dyed.
 
 `accesstransformer.cfg` is what lets the mod reach `AgeableListModel.headParts()`, which
 Minecraft normally keeps private. Without it, heads could not be found generically.
