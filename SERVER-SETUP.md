@@ -49,8 +49,10 @@ either install 1.20.1 alongside it, or tell me and I will retarget the mod.
 
 ## Step 2: Install the mod on each kid's PC
 
-1. Copy `dyeableanimals-0.3.0.jar` (from `build\libs` on this PC, or rebuild it with
-   **Build Mod Jar.bat**) onto a USB stick or share it however is easiest.
+1. Get `dyeableanimals-0.3.0.jar`. Easiest is to download it directly on each kid's PC
+   from the [download folder](download/) of this repository, so there is no USB stick to
+   pass around. It is also in `build\libs` on the development PC after running
+   **Build Mod Jar.bat**.
 2. On each kid's PC, press **Win+R**, type `%APPDATA%\.minecraft`, and press Enter.
 3. If there is no `mods` folder, make one.
 4. Drop the jar into `mods`.

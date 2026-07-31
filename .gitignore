@@ -1,3 +1,18 @@
+# Anything listed here is deliberately kept out of the repository, either because it
+# is rebuilt automatically or because it is specific to one computer.
+
+# --- Build output ---
+# Gradle regenerates these. The one file worth keeping, the finished mod, is copied
+# into download/ instead so it can be installed without building anything.
+build
+.gradle
+
+# --- The development test copy of Minecraft ---
+# Created by "Play Dyeable Animals.bat". Contains a whole game install, worlds and
+# logs. Large, and personal to this machine.
+run
+
+# --- Editors ---
 # eclipse
 bin
 *.launch
@@ -5,6 +20,7 @@ bin
 .metadata
 .classpath
 .project
+eclipse
 
 # idea
 out
@@ -13,13 +29,18 @@ out
 *.iml
 .idea
 
-# gradle
-build
-.gradle
+# vscode
+.vscode
 
-# other
-eclipse
-run
+# --- Logs and crash reports ---
+*.log
+logs
+crash-reports
 
-# Files from Forge MDK
+# --- Windows and macOS clutter ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Forge MDK leftovers ---
 forge*changelog.txt
