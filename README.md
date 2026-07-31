@@ -1,10 +1,14 @@
-# Dyeable Animals
+# Cute Dyeable Mobs
 
-A Minecraft Forge mod that lets you dye farm animals. Right-click a pig, cow, chicken,
-rabbit, or cat with any of the 16 dyes and it changes colour. The colour is saved with
-the animal and is visible to everyone on the server.
+A Minecraft Forge mod that makes every mob adorable and dyeable.
 
-Sheep and wolves are deliberately left out, since vanilla already dyes them.
+**Cute:** every mob is drawn with an oversized, babylike head. Eyes are painted onto the
+head texture, so bigger heads mean bigger eyes. This applies to hostile mobs too, so
+creepers and zombies get the same treatment.
+
+**Dyeable:** right-click any mob with one of the 16 dyes and it changes colour. The
+colour is saved with the mob and is visible to everyone on the server. This includes
+sheep and wolves, overriding vanilla's own dyeing on purpose.
 
 - **Minecraft:** 1.20.1
 - **Forge:** 47.4.10
@@ -47,10 +51,16 @@ in `build/libs/dyeableanimals-<version>.jar`.
 
 | File | Job |
 | --- | --- |
-| `AnimalDyeData` | Stores the colour on the animal and lists which animals are dyeable |
+| `AnimalDyeData` | Stores the colour on the mob and decides what counts as dyeable |
 | `ServerEvents` | Handles the right-click, consumes the dye, plays the sound |
 | `ModNetwork` / `SyncDyeColorPacket` | Sends colours from the server to players |
-| `ClientSetup` / `DyeTintLayer` | Draws the animal in its dye colour |
+| `ClientSetup` / `DyeTintLayer` | Draws the mob in its dye colour |
+| `CuteMobs` | Enlarges every mob's head just before it is drawn |
 
-To add another animal, add its `EntityType` in **both** `AnimalDyeData.DYEABLE` and
-`ClientSetup.onAddLayers`.
+## Tuning the cuteness
+
+`CuteMobs.HEAD_SCALE` controls how big heads get. `1.0` is vanilla, `1.5` is the current
+setting. Above roughly `1.6` heads start to clip through bodies.
+
+`accesstransformer.cfg` is what lets the mod reach `AgeableListModel.headParts()`, which
+Minecraft normally keeps private. Without it, heads could not be found generically.
