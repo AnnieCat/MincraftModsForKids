@@ -8,6 +8,10 @@ because the server has to know about mods.
 Everything below is Minecraft **1.20.1** with **Forge 47.4.10**. Versions must match
 exactly on the server and on both kids' PCs, or the mod will not load.
 
+Everything you need is at
+<https://github.com/AnnieCat/MinecraftModsForKids>, so you can follow this page on the
+kid's PC itself rather than copying files across.
+
 ---
 
 ## Prerequisites
@@ -49,10 +53,13 @@ either install 1.20.1 alongside it, or tell me and I will retarget the mod.
 
 ## Step 2: Install the mod on each kid's PC
 
-1. Get `dyeableanimals-0.3.0.jar`. Easiest is to download it directly on each kid's PC
-   from the [download folder](download/) of this repository, so there is no USB stick to
-   pass around. It is also in `build\libs` on the development PC after running
-   **Build Mod Jar.bat**.
+1. Get `dyeableanimals-0.3.0.jar`. Easiest is to download it straight onto each kid's PC,
+   so there is no USB stick to pass around. Open a browser on that PC and go to:
+
+   <https://github.com/AnnieCat/MinecraftModsForKids/raw/main/download/dyeableanimals-0.3.0.jar>
+
+   That link downloads the file immediately. It is also in `build\libs` on the
+   development PC after running **Build Mod Jar.bat**.
 2. On each kid's PC, press **Win+R**, type `%APPDATA%\.minecraft`, and press Enter.
 3. If there is no `mods` folder, make one.
 4. Drop the jar into `mods`.

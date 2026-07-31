@@ -3,9 +3,12 @@
 `dyeableanimals-0.3.0.jar` is the finished mod, ready to install. It is kept here so it
 can be downloaded straight onto the kids' PCs without building anything.
 
-**To download a single file from GitHub:** click the jar above, then press the download
-button (the arrow icon) on the file page. Clicking the filename alone only shows a
-preview, not the file itself.
+**Direct download link**, which saves the file immediately:
+
+<https://github.com/AnnieCat/MinecraftModsForKids/raw/main/download/dyeableanimals-0.3.0.jar>
+
+Going through GitHub's file page instead works too, but you have to press the download
+button (the arrow icon). Clicking the filename alone only shows a preview.
 
 Where it goes:
 

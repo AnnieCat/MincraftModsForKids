@@ -48,8 +48,12 @@ in `build/libs/dyeableanimals-<version>.jar`.
 
 ## Installing for real
 
+Full step-by-step instructions, including the server, are in
+**[SERVER-SETUP.md](SERVER-SETUP.md)**. The short version:
+
 1. Install Forge 47.4.10 for Minecraft 1.20.1 in the Minecraft launcher.
-2. Drop `dyeableanimals-<version>.jar` into `%APPDATA%\.minecraft\mods`.
+2. [Download the mod](https://github.com/AnnieCat/MinecraftModsForKids/raw/main/download/dyeableanimals-0.3.0.jar)
+   and drop it into `%APPDATA%\.minecraft\mods`.
 3. Every player needs the same jar, and so does the server if you run one.
 
 ## How it works
@@ -60,7 +64,7 @@ in `build/libs/dyeableanimals-<version>.jar`.
 | `ServerEvents` | Handles the right-click, consumes the dye, plays the sound |
 | `ModNetwork` / `SyncDyeColorPacket` | Sends colours from the server to players |
 | `ClientSetup` / `DyeTintLayer` | Draws the mob in its dye colour |
-| `CuteMobs` | Enlarges every mob's head just before it is drawn |
+| `CuteMobs` | Enlarges friendly mobs' heads just before they are drawn |
 
 ## Tuning the cuteness
 
