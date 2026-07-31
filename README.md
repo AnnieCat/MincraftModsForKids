@@ -10,22 +10,32 @@ Sheep and wolves are deliberately left out, since vanilla already dyes them.
 - **Forge:** 47.4.10
 - **Java:** 17
 
-## Building
+## Easiest way: double-click
+
+- **Play Dyeable Animals.bat** — opens a test Minecraft with the mod already loaded.
+- **Build Mod Jar.bat** — builds the mod and tells you where the finished file is.
+
+Both work from anywhere; no terminal needed.
+
+## From a terminal instead
+
+In **Command Prompt** you need `cd /d`, not plain `cd`, or you will stay on your
+current drive and get "not recognized as an internal or external command":
 
 ```
+cd /d D:\MinecraftMods\DyeableAnimals
 gradlew build
 ```
 
-The finished mod lands in `build/libs/dyeableanimals-<version>.jar`.
-
-## Testing in a dev Minecraft
+In **PowerShell**, prefix with `.\`:
 
 ```
-gradlew runClient
+cd D:\MinecraftMods\DyeableAnimals
+.\gradlew build
 ```
 
-This launches a Minecraft with the mod already loaded. No need to install anything
-into the real game while developing.
+Use `runClient` instead of `build` to launch a test Minecraft. The finished mod lands
+in `build/libs/dyeableanimals-<version>.jar`.
 
 ## Installing for real
 
